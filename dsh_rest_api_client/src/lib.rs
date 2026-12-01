@@ -73,9 +73,9 @@ pub mod types {
         #[serde(rename = "keySecret")]
         pub key_secret: ::std::string::String,
         #[serde(rename = "notAfter")]
-        pub not_after: ::chrono::DateTime<::chrono::offset::Utc>,
+        pub not_after: ::jiff::Timestamp,
         #[serde(rename = "notBefore")]
-        pub not_before: ::chrono::DateTime<::chrono::offset::Utc>,
+        pub not_before: ::jiff::Timestamp,
         #[serde(
             rename = "passphraseSecret",
             default,
@@ -132,9 +132,9 @@ pub mod types {
         #[serde(rename = "dnsNames")]
         pub dns_names: ::std::vec::Vec<::std::string::String>,
         #[serde(rename = "notAfter")]
-        pub not_after: ::chrono::DateTime<::chrono::offset::Utc>,
+        pub not_after: ::jiff::Timestamp,
         #[serde(rename = "notBefore")]
-        pub not_before: ::chrono::DateTime<::chrono::offset::Utc>,
+        pub not_before: ::jiff::Timestamp,
         #[serde(rename = "serialNumber")]
         pub serial_number: ::std::string::String,
     }
@@ -7272,7 +7272,7 @@ pub mod types {
         pub logs: ::std::option::Option<::std::string::String>,
         ///Staging time of the task
         #[serde(rename = "stagedAt")]
-        pub staged_at: ::chrono::DateTime<::chrono::offset::Utc>,
+        pub staged_at: ::jiff::Timestamp,
         ///Start time of the task. Absent while the task has not started yet
         /// (e.g. STAGING, STARTING).
         #[serde(
@@ -7280,7 +7280,7 @@ pub mod types {
             default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
-        pub started_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+        pub started_at: ::std::option::Option<::jiff::Timestamp>,
         ///The state the task is in
         pub state: TaskState,
         ///Stopped time of the task
@@ -7289,7 +7289,7 @@ pub mod types {
             default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
-        pub stopped_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+        pub stopped_at: ::std::option::Option<::jiff::Timestamp>,
     }
 
     ///The state the task is in

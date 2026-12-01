@@ -3,6 +3,7 @@ name = "dsh-rs-example"
 version = "0.1.0"
 description = "An example of DSH service using the dsh-sdk crate"
 edition = "2021"
+publish = false
 
 [dependencies]
 dsh_sdk = { path = "../dsh_sdk", features = [

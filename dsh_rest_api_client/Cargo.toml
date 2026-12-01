@@ -11,10 +11,11 @@ keywords = ["kpn", "dsh", "rest", "api", "client"]
 
 [dependencies]
 bytes = { version = "1.9", optional = true }
-chrono = { version = "^0.4.20", default-features = false, features = [
+futures-core = { version = "0.3", optional = true }
+jiff = { version = "1", default-features = false, features = [
+  "std",
   "serde",
 ], optional = true }
-futures-core = { version = "0.3", optional = true }
 percent-encoding = { version = "2.3", optional = true }
 regress = { version = "0.12", optional = true }
 reqwest = { version = "0.13", default-features = false, features = [
@@ -29,7 +30,7 @@ serde_json = { version = "1.0", optional = true }
 [features]
 default = ["client"]
 
-types = ["serde", "serde_json", "serde_urlencoded", "chrono", "regress"]
+types = ["serde", "serde_json", "serde_urlencoded", "jiff", "regress"]
 client = [
   "types",
   "bytes",

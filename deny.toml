@@ -1,0 +1,14 @@
+[licenses]
+# List of explicitly allowed licenses
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+    "CDLA-Permissive-2.0"
+]
+
+# Only skips `publish = false` crates (the examples); dsh_sdk and dsh_rest_api_client are still checked.
+private = { ignore = true }
