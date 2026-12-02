@@ -99,7 +99,9 @@ def main() -> int:
         print(f"File not found: {lib_rs_path}", file=sys.stderr)
         return 1
 
-    lines = lib_rs_path.read_text().splitlines()
+    # Progenitor always emits chrono for `format: date-time`; chrono is unmaintained (RUSTSEC-2026-0543).
+    text = lib_rs_path.read_text().replace('::chrono::DateTime<::chrono::offset::Utc>', '::jiff::Timestamp')
+    lines = text.splitlines()
 
     insert_before_occurrence(lines, '#[allow(unused_imports)]', '#[cfg(feature = "client")]', 1)
     insert_before_occurrence(lines, '#[allow(unused_imports)]', '#[cfg(feature = "client")]', 2)

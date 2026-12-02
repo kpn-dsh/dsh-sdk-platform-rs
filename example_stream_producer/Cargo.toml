@@ -3,6 +3,7 @@ name = "dsh-stream-producer"
 version = "0.1.0"
 description = "An example of a DSH service producing to a public stream, using the dsh-sdk crate."
 edition = "2021"
+publish = false
 
 [dependencies]
 dsh_sdk = { path = "../dsh_sdk", features = [
