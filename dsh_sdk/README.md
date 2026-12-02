@@ -58,8 +58,8 @@ To get started, add the following to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-dsh_sdk = "0.8"
-rdkafka = { version = "0.38", features = ["cmake-build", "ssl-vendored"] }
+dsh_sdk = "0.10"
+rdkafka = { version = "0.40", features = ["cmake-build", "ssl-vendored"] }
 ```
 
 > **Note**  
