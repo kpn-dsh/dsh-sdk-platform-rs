@@ -94,17 +94,19 @@ impl TryFrom<serde_json::Value> for RawSchemaWithType {
     type Error = SchemaStoreError;
 
     fn try_from(value: serde_json::Value) -> Result<Self, Self::Error> {
-        Ok(if let Ok(avro) = apache_avro::Schema::parse(&value) {
-            Self {
-                schema_type: SchemaType::AVRO,
-                schema: avro.canonical_form(),
-            }
-        } else {
-            Self {
-                schema_type: SchemaType::JSON,
-                schema: value.to_string(),
-            }
-        })
+        Ok(
+            if let Ok(avro) = apache_avro::Schema::parse(value.clone()) {
+                Self {
+                    schema_type: SchemaType::AVRO,
+                    schema: avro.canonical_form(),
+                }
+            } else {
+                Self {
+                    schema_type: SchemaType::JSON,
+                    schema: value.to_string(),
+                }
+            },
+        )
     }
 }
 

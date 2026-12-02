@@ -15,5 +15,4 @@ dsh_sdk = { path = "../dsh_sdk", features = [
 rdkafka = { version = "0.40", features = ["cmake-build", "ssl-vendored"] }
 log = "0.4"
 env_logger = "0.11"
-prometheus = "0.14"
 tokio = { version = "^1.35", features = ["full"] }
