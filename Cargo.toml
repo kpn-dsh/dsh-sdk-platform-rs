@@ -9,7 +9,6 @@ resolver = "2"
 
 [workspace.package]
 authors = ["KPN"]
-description = "SDK for KPN Data Services Hub"
 edition = "2024"
 exclude = ["/tmp", "/test_files", "/test_resources"]
 homepage = "https://www.kpn.com/dsh"
